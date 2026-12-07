@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "screens": [
+    {
+      "name": "Overview",
+      "title": "Parts wash dry line",
+      "subtitle": "Line overview",
+      "theme": "light",
+      "icon": "home",
+      "machine": {
+        "states": [
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeFault",
+            "text": "Fault",
+            "tone": "alarm"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeHold",
+            "text": "Hold",
+            "tone": "warn"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeStopping",
+            "text": "Stopping",
+            "tone": "warn"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeAuto",
+            "text": "Auto",
+            "tone": "ok"
+          }
+        ],
+        "idle": {
+          "text": "Stopped",
+          "tone": "neutral"
+        },
+        "start": "GVL_Hmi.g_stCmd.xStart",
+        "stop": "GVL_Hmi.g_stCmd.xStop",
+        "reset": "GVL_Hmi.g_stCmd.xReset"
+      },
+      "login": false,
+      "size": "1280x720",
+      "grid": [
+        12,
+        9
+      ],
+      "widgets": [
+        {
+          "type": "line",
+          "at": [
+            1,
+            1,
+            12,
+            3
+          ],
+          "title": "Line",
+          "stations": [
+            {
+              "name": "Load",
+              "symbol": "machine",
+              "on": "GVL_Hmi.g_stStatus.xLoadWait",
+              "fault": "GVL_Hmi.g_stStatus.xLoadFault",
+              "warning": "GVL_Hmi.g_stStatus.xLoadWait"
+            },
+            {
+              "name": "Wash",
+              "symbol": "tank",
+              "on": "GVL_Hmi.g_stStatus.xWashBusy",
+              "fault": "GVL_Hmi.g_stStatus.xWashFault",
+              "value": "GVL_Hmi.g_stStatus.rWashTemp",
+              "unit": "°C"
+            },
+            {
+              "name": "Rinse",
+              "symbol": "tank",
+              "on": "GVL_Hmi.g_stStatus.xRinseBusy",
+              "fault": "GVL_Hmi.g_stStatus.xRinseFault",
+              "value": "GVL_Hmi.g_stStatus.rRinseTemp",
+              "unit": "°C"
+            },
+            {
+              "name": "Dryer",
+              "symbol": "fan",
+              "on": "GVL_Hmi.g_stStatus.xDryBusy",
+              "fault": "GVL_Hmi.g_stStatus.xDryFault",
+              "value": "GVL_Hmi.g_stStatus.rDryTemp",
+              "unit": "°C"
+            },
+            {
+              "name": "Unload",
+              "symbol": "machine",
+              "on": "GVL_Hmi.g_stStatus.xUnloadWait",
+              "fault": "GVL_Hmi.g_stStatus.xUnloadFault",
+              "warning": "GVL_Hmi.g_stStatus.xUnloadWait"
+            },
+            {
+              "name": "Transfer",
+              "symbol": "motor",
+              "on": "GVL_Hmi.g_stStatus.xTransferBusy",
+              "fault": "GVL_Hmi.g_stStatus.xTransferFault"
+            }
+          ]
+        },
+        {
+          "type": "value",
+          "at": [
+            1,
+            4,
+            4,
+            3
+          ],
+          "title": "Wash bath",
+          "icon": "temperature",
+          "value": "GVL_Hmi.g_stStatus.rWashTemp",
+          "unit": "°C",
+          "decimals": 1,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "value",
+          "at": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "title": "Rinse bath",
+          "icon": "temperature",
+          "value": "GVL_Hmi.g_stStatus.rRinseTemp",
+          "unit": "°C",
+          "decimals": 1,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "value",
+          "at": [
+            9,
+            4,
+            4,
+            3
+          ],
+          "title": "Dryer air",
+          "icon": "temperature",
+          "value": "GVL_Hmi.g_stStatus.rDryTemp",
+          "unit": "°C",
+          "decimals": 1,
+          "min": 0,
+          "max": 120
+        },
+        {
+          "type": "status",
+          "at": [
+            1,
+            7,
+            4,
+            3
+          ],
+          "title": "Trays",
+          "icon": "info",
+          "items": [
+            {
+              "label": "Tray on load",
+              "on": "GVL_IoIn.g_xLoadTrayPresent"
+            },
+            {
+              "label": "Tray in wash",
+              "on": "GVL_IoIn.g_xWashTrayPresent"
+            },
+            {
+              "label": "Tray in rinse",
+              "on": "GVL_IoIn.g_xRinseTrayPresent"
+            },
+            {
+              "label": "Tray in dryer",
+              "on": "GVL_IoIn.g_xDryTrayPresent"
+            },
+            {
+              "label": "Tray on unload",
+              "on": "GVL_IoIn.g_xUnloadTrayPresent"
+            }
+          ]
+        },
+        {
+          "type": "status",
+          "at": [
+            5,
+            7,
+            4,
+            3
+          ],
+          "title": "Operator",
+          "icon": "user",
+          "items": [
+            {
+              "label": "Load station waits",
+              "on": "GVL_Hmi.g_stStatus.xLoadWait",
+              "tone": "warn"
+            },
+            {
+              "label": "Unload station waits",
+              "on": "GVL_Hmi.g_stStatus.xUnloadWait",
+              "tone": "warn"
+            },
+            {
+              "label": "Alarm not acknowledged",
+              "on": "GVL_Hmi.g_stStatus.xAlarmUnacked",
+              "tone": "alarm"
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "at": [
+            9,
+            7,
+            4,
+            3
+          ],
+          "title": "Commands",
+          "items": [
+            {
+              "label": "Hold",
+              "variable": "GVL_Hmi.g_stCmd.xHold",
+              "action": "tap"
+            },
+            {
+              "label": "Loaded",
+              "variable": "GVL_Hmi.g_stCmd.xLoadConfirm",
+              "action": "tap"
+            },
+            {
+              "label": "Unloaded",
+              "variable": "GVL_Hmi.g_stCmd.xUnloadConfirm",
+              "action": "tap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alarms",
+      "title": "Alarms",
+      "theme": "light",
+      "icon": "alarm",
+      "machine": {
+        "states": [
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeFault",
+            "text": "Fault",
+            "tone": "alarm"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeHold",
+            "text": "Hold",
+            "tone": "warn"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeStopping",
+            "text": "Stopping",
+            "tone": "warn"
+          },
+          {
+            "on": "GVL_Hmi.g_stStatus.xModeAuto",
+            "text": "Auto",
+            "tone": "ok"
+          }
+        ],
+        "idle": {
+          "text": "Stopped",
+          "tone": "neutral"
+        },
+        "start": "GVL_Hmi.g_stCmd.xStart",
+        "stop": "GVL_Hmi.g_stCmd.xStop",
+        "reset": "GVL_Hmi.g_stCmd.xReset"
+      },
+      "login": false,
+      "size": "1280x720",
+      "grid": [
+        12,
+        8
+      ],
+      "widgets": [
+        {
+          "type": "alarms",
+          "at": [
+            1,
+            1,
+            8,
+            8
+          ],
+          "title": "Active alarms",
+          "items": [
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.EStop]",
+              "text": "Emergency Stop Chain Open",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.AirPressureLow]",
+              "text": "Compressed Air Pressure Low",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.StopTimeout]",
+              "text": "Cycle Stop Not Finished in Time",
+              "severity": "warning"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashDoorFault]",
+              "text": "Wash Door Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashPumpDryRun]",
+              "text": "Wash Bath Level Too Low for the Pump",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashPumpNoPressure]",
+              "text": "Wash Spray Pressure Missing",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashTempSensFault]",
+              "text": "Wash Temperature Sensor Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashOverTemp]",
+              "text": "Wash Bath Over-Temperature",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashHeatUpTimeout]",
+              "text": "Wash Bath Heat-Up Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashStepTimeout]",
+              "text": "Wash Step Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashTrayLost]",
+              "text": "Wash Tray Lost During the Cycle",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.WashInvalidCfg]",
+              "text": "Wash Configuration Not Valid",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseDoorFault]",
+              "text": "Rinse Door Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinsePumpDryRun]",
+              "text": "Rinse Bath Level Too Low for the Pump",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinsePumpNoPressure]",
+              "text": "Rinse Spray Pressure Missing",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseTempSensFault]",
+              "text": "Rinse Temperature Sensor Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseOverTemp]",
+              "text": "Rinse Bath Over-Temperature",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseHeatUpTimeout]",
+              "text": "Rinse Bath Heat-Up Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseStepTimeout]",
+              "text": "Rinse Step Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseTrayLost]",
+              "text": "Rinse Tray Lost During the Cycle",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.RinseInvalidCfg]",
+              "text": "Rinse Configuration Not Valid",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryDoorFault]",
+              "text": "Dryer Door Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryTempSensFault]",
+              "text": "Dryer Temperature Sensor Fault",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryOverTemp]",
+              "text": "Dryer Over-Temperature",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryHeatUpTimeout]",
+              "text": "Dryer Heat-Up Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryNoAirflow]",
+              "text": "Dryer Airflow Missing",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryStepTimeout]",
+              "text": "Dryer Step Timeout",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryTrayLost]",
+              "text": "Dryer Tray Lost During the Cycle",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.DryInvalidCfg]",
+              "text": "Dryer Configuration Not Valid",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.TransferNotLeft]",
+              "text": "Transfer Did Not Leave the Index Position",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.TransferNotIndexed]",
+              "text": "Transfer Did Not Reach the Next Position",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.TransferLostPosition]",
+              "text": "Transfer Lost the Index Position",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.TransferDoorNotSafe]",
+              "text": "Chamber Door Not Open During Transfer",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.LoadTrayLost]",
+              "text": "Loaded Tray Gone Before the Index",
+              "severity": "alarm"
+            },
+            {
+              "active": "PRG_Alarms.fbAlarmMgr.o_axShown[EN_AlarmId.UnloadTrayUnexpected]",
+              "text": "Tray on the Emptied Unload Station",
+              "severity": "alarm"
+            }
+          ]
+        },
+        {
+          "type": "status",
+          "at": [
+            9,
+            1,
+            4,
+            3
+          ],
+          "title": "Line supplies",
+          "icon": "info",
+          "items": [
+            {
+              "label": "Emergency stop chain closed",
+              "on": "GVL_IoIn.g_xEStopOk",
+              "tone": "ok"
+            },
+            {
+              "label": "Air pressure OK",
+              "on": "GVL_IoIn.g_xAirPressureOk",
+              "tone": "ok"
+            },
+            {
+              "label": "Alarm not acknowledged",
+              "on": "GVL_Hmi.g_stStatus.xAlarmUnacked",
+              "tone": "alarm"
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "at": [
+            9,
+            4,
+            4,
+            2
+          ],
+          "title": "Acknowledge",
+          "items": [
+            {
+              "label": "Reset",
+              "variable": "GVL_Hmi.g_stCmd.xReset",
+              "action": "tap",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
