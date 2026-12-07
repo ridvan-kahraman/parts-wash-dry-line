@@ -18,6 +18,7 @@ VAR
 	eRow			: EN_HmiAlarmsAlarmRow;				// Row Loop Variable
 	axAlarmOpen		: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF BOOL;	// Row Shows (Alarm Not Normal)
 	axAckNeeded		: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF BOOL;	// Row Shows Its Acknowledge Button
+	axAckReq		: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF BOOL;	// Acknowledge Request Per Row (Set by the Row's Button)
 	asAlarmState	: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF STRING(24);	// State Text Per Row
 	asAlarmTime		: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF STRING(12);	// Time the Alarm Became Active (Local)
 	aiRowShift		: ARRAY[EN_HmiAlarmsAlarmRow.EStop..EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected] OF INT;	// Upward Shift Per Row (Pixels, Closes Hidden Rows)
@@ -75,7 +76,7 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 			AlarmManager.AlarmState.Active:
 				
 				asAlarmState[eRow]	:= 'active';
-				axAckNeeded[eRow]	:= TRUE;
+				axAckNeeded[eRow]	:= FALSE;
 				
 			AlarmManager.AlarmState.WaitingForConfirmation,
 			AlarmManager.AlarmState.InactiveUnacknowledged:
@@ -95,6 +96,14 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 			
 		END_CASE
 		
+		// Acknowledge Request From the Row's Button (Cleared Here)
+		IF axAckReq[eRow] THEN
+			
+			refAlarm.Acknowledge	:= TRUE;
+			axAckReq[eRow]			:= FALSE;
+			
+		END_IF
+		
 		IF axAlarmOpen[eRow] THEN
 			
 			// FILETIME (UTC, Since 1601) to Seconds Since 1970, Then the Local Offset (Minutes)
@@ -109,6 +118,7 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 		
 		asAlarmState[eRow]	:= '';
 		axAckNeeded[eRow]	:= FALSE;
+		axAckReq[eRow]		:= FALSE;
 		
 	END_IF
 	

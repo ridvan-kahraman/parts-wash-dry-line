@@ -8731,6 +8731,19 @@ END_IF
                         <xhtml xmlns="http://www.w3.org/1999/xhtml"> Row Shows Its Acknowledge Button</xhtml>
                       </documentation>
                     </variable>
+                    <variable name="axAckReq">
+                      <type>
+                        <array>
+                          <dimension lower="EN_HmiAlarmsAlarmRow.EStop" upper="EN_HmiAlarmsAlarmRow.UnloadTrayUnexpected" />
+                          <baseType>
+                            <BOOL />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Acknowledge Request Per Row (Set by the Row's Button)</xhtml>
+                      </documentation>
+                    </variable>
                     <variable name="asAlarmState">
                       <type>
                         <array>
@@ -9025,7 +9038,7 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 			AlarmManager.AlarmState.Active:
 				
 				asAlarmState[eRow]	:= 'active';
-				axAckNeeded[eRow]	:= TRUE;
+				axAckNeeded[eRow]	:= FALSE;
 				
 			AlarmManager.AlarmState.WaitingForConfirmation,
 			AlarmManager.AlarmState.InactiveUnacknowledged:
@@ -9045,6 +9058,14 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 			
 		END_CASE
 		
+		// Acknowledge Request From the Row's Button (Cleared Here)
+		IF axAckReq[eRow] THEN
+			
+			refAlarm.Acknowledge	:= TRUE;
+			axAckReq[eRow]			:= FALSE;
+			
+		END_IF
+		
 		IF axAlarmOpen[eRow] THEN
 			
 			// FILETIME (UTC, Since 1601) to Seconds Since 1970, Then the Local Offset (Minutes)
@@ -9059,6 +9080,7 @@ FOR eRow := EN_HmiAlarmsAlarmRow.EStop TO EN_HmiAlarmsAlarmRow.UnloadTrayUnexpec
 		
 		asAlarmState[eRow]	:= '';
 		axAckNeeded[eRow]	:= FALSE;
+		axAckReq[eRow]		:= FALSE;
 		
 	END_IF
 	
