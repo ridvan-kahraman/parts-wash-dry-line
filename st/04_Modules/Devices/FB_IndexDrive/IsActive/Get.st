@@ -1,0 +1,20 @@
+(*******************************************************************************
+* Name		: Get
+* Project	: Parts Wash Dry Line
+* Brief		: Read If the Drive Is Moving
+* Version	: v1.0.0
+* Date		: 2026-12-06
+* Author	: Ridvan Kahraman
+* Copyright	: (c) 2026 Ridvan Kahraman (github.com/ridvan-kahraman)
+*******************************************************************************)
+
+/// Read If the Drive Is Moving
+
+VAR
+	
+END_VAR
+
+
+// --- Index Move Requested ---
+
+IsActive := l_xRun;
