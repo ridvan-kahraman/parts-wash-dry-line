@@ -61,7 +61,7 @@ A station without a tray only makes sure its door is open. When all five station
 | Stations | `FB_ChamberStation` (wash and rinse), `FB_DryerStation`, `FB_OperatorStation` (load and unload), `FB_TransferStation` |
 | Coordinator | `PRG_Main`: line mode, station handshake, outputs, stack light |
 | Alarms | `FB_AlarmManager`, `PRG_Alarms`, `FN_AlarmText` |
-| HMI | `GVL_Hmi` (commands and status), `PRG_Hmi`; visualizations `Visu_Overview` (start page) and `Visu_Alarms` with the CODESYS alarm configuration `AG_HMI`; screen layout in `parts_wash_dry_line.hmi.json` |
+| HMI | `GVL_Hmi` (commands and status), `PRG_Hmi`; visualizations `Visu_Overview` (start page) and `Visu_Alarms` with the CODESYS alarm configuration `AG_HMI`; screen layout in `src/parts_wash_dry_line.hmi.json` |
 | Simulation | `PRG_Simulation`, `FB_SimDoor`, `FB_SimThermal`, `FB_SimTransfer`, `GVL_Sim` |
 | Configuration | `GVL_LineCfgDflt` (constant defaults), `FN_ValChamberCfg`, `FN_ValDryerCfg` |
 
@@ -69,7 +69,7 @@ Every station and device is an enum state machine or a supervised block with a l
 
 Task: `MainTask`, cyclic 10 ms, calls `PRG_Simulation`, `PRG_Main`, `PRG_Alarms` and `PRG_Hmi`. `VISU_TASK` (100 ms) runs the visualization and its helper programs `PRG_HmiHeader`, `PRG_HmiOverview` and `PRG_HmiAlarms`; CODESYS adds `AlarmManagerTask` for the alarm manager.
 
-HMI objects for the visualization: `PRG_HmiHeader` (machine state and alarm counters of the top bar, shared by both pages), `PRG_HmiOverview`, `PRG_HmiAlarms`, `EN_HmiAlarmsAlarmRow` (one row per alarm, named after it), `IP_Overview`, `IP_Alarms`. They are built from `parts_wash_dry_line.hmi.json` and follow the same coding standard as the rest of the project, with one exception: `PRG_HmiAlarms` reads the alarm array that CODESYS generates for `AG_HMI` (`gen_ArrAllAlarms`) by an INT index, in one commented loop, because that array has no enum index.
+HMI objects for the visualization: `PRG_HmiHeader` (machine state and alarm counters of the top bar, shared by both pages), `PRG_HmiOverview`, `PRG_HmiAlarms`, `EN_HmiAlarmsAlarmRow` (one row per alarm, named after it), `IP_Overview`, `IP_Alarms`. They are built from `src/parts_wash_dry_line.hmi.json` and follow the same coding standard as the rest of the project, with one exception: `PRG_HmiAlarms` reads the alarm array that CODESYS generates for `AG_HMI` (`gen_ArrAllAlarms`) by an INT index, in one commented loop, because that array has no enum index.
 
 ## Alarms
 
@@ -98,7 +98,7 @@ Fault injection through `GVL_Sim.g_stSimFault`:
 
 ## Running It
 
-1. Open `parts_wash_dry_line.project` in CODESYS V3.5 SP21.
+1. Open `src/parts_wash_dry_line.project` in CODESYS V3.5 SP21.
 2. Build and check for 0 errors and 0 warnings.
 3. Go online with the simulation (`Online > Simulation`, then `Online > Login`) and start the application.
 4. Press Start on the `Visu_Overview` page (or set `GVL_Hmi.g_stCmd.xStart` to TRUE for one scan). With the simulated operator the line loads, washes, rinses, dries and unloads trays on its own.
@@ -106,8 +106,8 @@ Fault injection through `GVL_Sim.g_stSimFault`:
 
 ## Folder Layout
 
-- `parts_wash_dry_line.project`: The CODESYS Project
-- `parts_wash_dry_line.hmi.json`: Source of the Two HMI Pages (Overview and Alarms) with Their Variable Bindings
+- `src/parts_wash_dry_line.project`: The CODESYS Project
+- `src/parts_wash_dry_line.hmi.json`: Source of the Two HMI Pages (Overview and Alarms) with Their Variable Bindings
 - `st/`: Every Object Exported as a `.st` File, for Reading and Diffs
 - `xml/`: PLCopen XML Export
 
