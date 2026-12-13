@@ -3,7 +3,7 @@
 CODESYS V3.5 control project for an automatic parts washing line. Trays of machined parts pass a load station, a wash chamber, a rinse chamber, a hot air dryer and an unload station. A walking beam transfer moves every tray one position forward at the same time.
 
 > [!NOTE]
-> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. The "Pascal" label on each repo means Structured Text.
+> GitHub has no IEC 61131-3 Structured Text highlighting, so `.st` files are mapped to Pascal, its closest relative. **The "Pascal" label on each repo means Structured Text.**
 
 All logic is written in Structured Text. The project runs in the CODESYS simulation with a built-in process model, so no hardware is needed.
 
